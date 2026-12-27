@@ -4,7 +4,7 @@ const base='https://roadmap.fynxnews.com';
 const escape=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slugs={foundation:'trading-foundation',ecosystem:'connected-financial-ecosystem',institutional:'institutional-finance-vision'};
 const introductions={foundation:'The foundation connects the everyday tasks of a retail trader: preparing a calculation, reading market context and reviewing a decision. This phase also describes ambitions for execution and account infrastructure. The existence of a public research tool does not mean that brokerage or execution services are available.',ecosystem:'The next layer of the vision connects tools with intelligence, digital assets and broader financial services. These milestones describe strategic ambitions. They are not announcements of a token sale, banking availability or a public stock offering. Product availability is described on each current product website.',institutional:'The institutional phase describes a long-term direction beyond the everyday trading toolkit. Its focus is on business investment, capital infrastructure and products that could serve organizations. These ambitions are not current investment products or a committed release schedule.'};
-const {states,milestones}=require('../content/status.cjs');
+const {states,milestones,shipped}=require('../content/status.cjs');
 function entry(item,i) {
  const [state,outcome,dependency,next,url,label]=milestones[item.id];
  return `<details class="milestone" id="${item.id}"><summary>
@@ -13,6 +13,7 @@ function entry(item,i) {
  <span class="summary-text">${escape(outcome)}</span></span><span class="expand" aria-hidden="true"></span></summary>
  <div class="milestone-body"><p><strong>Dependencies</strong> — ${escape(dependency)}</p>
  <p><strong>Proposed next check</strong> — ${escape(next)}</p>
+ ${shipped[item.id]?`<p><strong>Shipped work</strong> — <time datetime="${shipped[item.id][0]}">${new Date(shipped[item.id][0]+'T12:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})}</time>. <a href="${escape(shipped[item.id][2])}">${escape(shipped[item.id][1])} ↗</a></p>`:''}
  ${url?`<a class="proof" href="${escape(url)}">${escape(label)} ↗</a>`:''}
  <details class="history"><summary>Original milestone proposal</summary><p>${escape(data.summaries[i])}</p>
  <ul>${item.details.map(x=>`<li>${escape(x)}</li>`).join('')}</ul></details></div></details>`;
